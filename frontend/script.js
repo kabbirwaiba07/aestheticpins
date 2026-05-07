@@ -1,7 +1,7 @@
 // script.js
 
 /* ===================== CONFIG ===================== */
-const API_BASE = "http://localhost:3000";
+const API_BASE = "https://aestheticpins-api-bgdmh0gjhyh7avg3.switzerlandnorth-01.azurewebsites.net";
 
 /* ===================== STORAGE KEYS ===================== */
 const LS_SESSION = "vp_session_v1";
