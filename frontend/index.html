@@ -1,0 +1,202 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AestheticPins</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Nav -->
+  <header class="topbar">
+    <div class="brand" id="homeBtn" title="Go Home">
+      <span class="dot"></span>
+      <span class="brand-name">AestheticPins</span>
+      <span class="brand-sub">Europe • East Asia • Fashion • Aesthetic</span>
+    </div>
+
+    <div class="search">
+      <span class="ico">⌕</span>
+      <input id="searchInput" type="text" placeholder="Search photos..." />
+    </div>
+
+    <div class="nav-actions" id="navActions"></div>
+  </header>
+
+  <!-- Homepage -->
+  <main class="page page-home" id="homePage">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Discover your vibe.</h1>
+        <p>
+          Browse aesthetic pins from Europe and East Asia. Upload your own anytime.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn" id="openUploadBtn">Upload</button>
+          <button class="btn ghost" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-wrap">
+      <div class="gallery" id="gallery"></div>
+      <div class="empty" id="emptyState">No results found.</div>
+    </section>
+  </main>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card small">
+      <div class="modal-top">
+        <button class="btn ghost sm" id="loginBackHome">← Back to Home</button>
+        <button class="icon" data-close="loginModal" aria-label="Close">✕</button>
+      </div>
+
+      <h2>Login</h2>
+
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" />
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="••••••••" />
+
+      <button class="btn full" id="loginSubmit">Login</button>
+
+      <p class="muted" id="loginStatus"></p>
+
+      <div class="switch">
+        Don’t have an account?
+        <button class="link" id="goSignup">Sign up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal" id="signupModal" aria-hidden="true">
+    <div class="modal-card small">
+      <div class="modal-top">
+        <button class="btn ghost sm" id="signupBackHome">← Back to Home</button>
+        <button class="icon" data-close="signupModal" aria-label="Close">✕</button>
+      </div>
+
+      <h2>Sign Up</h2>
+
+      <label>Name</label>
+      <input id="signupName" type="text" placeholder="Your name" />
+
+      <label>Email</label>
+      <input id="signupEmail" type="email" placeholder="you@example.com" />
+
+      <label>Password</label>
+      <input id="signupPassword" type="password" placeholder="Min 6 chars" />
+
+      <button class="btn full" id="signupSubmit">Create Account</button>
+
+      <p class="muted" id="signupStatus"></p>
+
+      <div class="switch">
+        Already have an account?
+        <button class="link" id="goLogin">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD MODAL (NO PREVIEW) -->
+  <div class="modal" id="uploadModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <button class="btn ghost sm" id="uploadBackHome">← Back to Home</button>
+        <button class="icon" data-close="uploadModal" aria-label="Close">✕</button>
+      </div>
+
+      <h2>Upload</h2>
+      <p class="muted">Choose a file → file name shows → then upload.</p>
+
+      <div class="upload-box">
+        <input id="uploadFile" type="file" accept="image/*" />
+        <div class="chosen">
+          <span class="label">Chosen file:</span>
+          <span id="chosenFile">None</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Title (optional)</label>
+          <input id="uploadTitle" type="text" placeholder="e.g. Paris street aesthetic" />
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="uploadCategory">
+            <option value="Street">Street</option>
+            <option value="City">City</option>
+            <option value="Fashion">Fashion</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn full" id="uploadSubmit">Upload to Home</button>
+      <p class="muted" id="uploadStatus"></p>
+    </div>
+  </div>
+
+  <!-- PHOTO DETAILS MODAL -->
+  <div class="modal" id="detailsModal" aria-hidden="true">
+    <div class="modal-card wide">
+      <div class="modal-top">
+        <button class="btn ghost sm" id="detailsBackHome">← Back to Home</button>
+        <button class="icon" data-close="detailsModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="details">
+        <div class="details-img">
+          <img id="detailsImg" alt="Selected photo" />
+        </div>
+
+        <div class="details-info">
+          <h2 id="detailsTitle">Title</h2>
+
+          <div class="meta">
+            <div><span>Resolution</span><b id="detailsRes">-</b></div>
+            <div><span>File size</span><b id="detailsSize">-</b></div>
+            <div><span>Category</span><b id="detailsCat">-</b></div>
+            <div><span>Source</span><b id="detailsSource">-</b></div>
+          </div>
+
+          <a id="detailsLink" class="source-link" href="#" target="_blank" rel="noopener">Open source page</a>
+
+          <div class="grid">
+  <div>
+    <label>Edit title</label>
+    <input id="editTitle" type="text" placeholder="Edit title" />
+  </div>
+  <div>
+    <label>Edit category</label>
+    <select id="editCategory">
+      <option value="Street">Street</option>
+      <option value="City">City</option>
+      <option value="Fashion">Fashion</option>
+      <option value="Nature">Nature</option>
+      <option value="Aesthetic">Aesthetic</option>
+    </select>
+  </div>
+</div>
+
+<div class="row">
+  <button class="btn ghost" id="copyLink">Copy image link</button>
+  <button class="btn" id="updatePhoto">Update</button>
+  <button class="btn danger" id="deletePhoto">Delete</button>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
